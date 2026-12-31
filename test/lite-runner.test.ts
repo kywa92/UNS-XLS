@@ -50,8 +50,23 @@ interface Run {
   printed(text: string): Promise<void>;
 }
 
+/**
+ * One program cannot send another a Ctrl+C on Windows: `kill('SIGINT')` ends it there and then, and nothing in it runs. So
+ * there the runner is started with a line of code that takes a message for the signal, and what the signal sets going is the runner's own.
+ */
+const BY_MESSAGE = process.platform === 'win32';
+const TAKE_MESSAGE = `data:text/javascript,${encodeURIComponent('process.on("message", (signal) => process.emit(signal, signal)); process.channel.unref();')}`;
+
+/** What Ctrl+C in its terminal does. */
+function interrupt(run: Run): void {
+  if (BY_MESSAGE) run.child.send('SIGINT');
+  else run.child.kill('SIGINT');
+}
+
 function start(args: string[]): Run {
-  const child = spawn(process.execPath, [runner, ...args], { cwd: root, stdio: ['ignore', 'pipe', 'pipe'] });
+  const child = BY_MESSAGE
+    ? spawn(process.execPath, ['--import', TAKE_MESSAGE, runner, ...args], { cwd: root, stdio: ['ignore', 'pipe', 'pipe', 'ipc'] })
+    : spawn(process.execPath, [runner, ...args], { cwd: root, stdio: ['ignore', 'pipe', 'pipe'] });
   let out = '';
   let err = '';
   const waiting: Array<{ text: string; done: () => void }> = [];
@@ -125,7 +140,7 @@ test('a port that is free: the unit starts, says where it is, and stops when tol
     assert.match(second.err(), new RegExp(`^Port ${port} is already in use`, 'm'));
     assert.equal((await fetch(`http://127.0.0.1:${port}/`)).status, 200, 'the first unit still has its files');
 
-    run.child.kill('SIGINT');
+    interrupt(run);
     assert.equal(await run.ended, 0, 'Ctrl+C ends it without an error');
   } finally {
     run.child.kill('SIGKILL');
@@ -148,7 +163,7 @@ test('a flight recorded from the first moment on, as the bench flight is: Ctrl+C
     assert.ok(file !== null, run.out());
     assert.equal(path.dirname(file), path.join(root, 'dist', 'recordings'));
     await new Promise((resolve) => setTimeout(resolve, 1200));
-    run.child.kill('SIGINT');
+    interrupt(run);
     assert.equal(await run.ended, 0);
     assert.match(run.out(), /^recording ended: .+ \(\d+ KB\)$/m);
     const text = await readFile(file, 'utf8');

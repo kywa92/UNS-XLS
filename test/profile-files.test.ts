@@ -136,12 +136,14 @@ test('the limits are what they are: two hundred files, twenty problems, sixteen 
 });
 
 test('a file\'s name is shown as text that can do no harm, and a link that leads nowhere is passed over', () => {
-  const folder = folderWith({ [`${'n'.repeat(100)}.json`]: '{}', 'esc\u001b[31m.json': '{}' });
+  // Windows has no file with an escape sequence in its name.
+  const escapes = process.platform !== 'win32';
+  const folder = folderWith({ [`${'n'.repeat(100)}.json`]: '{}', ...(escapes ? { 'esc\u001b[31m.json': '{}' } : {}) });
   try {
     symlinkSync(path.join(folder, 'no-such-file'), path.join(folder, 'dangling.json'));
     const read = readProfileFolder(folder);
     assert.equal(read.profiles.length, 0);
-    assert.deepEqual(read.problems.map((problem) => problem.file).sort(), ['esc?[31m.json', `${'n'.repeat(57)}...`], 'no escape sequence, and no name at any length');
+    assert.deepEqual(read.problems.map((problem) => problem.file).sort(), [...(escapes ? ['esc?[31m.json'] : []), `${'n'.repeat(57)}...`], 'no escape sequence, and no name at any length');
   } finally {
     rmSync(folder, { recursive: true, force: true });
   }

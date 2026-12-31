@@ -1,3 +1,5 @@
+# The same line ends on every computer: the tests, and the check of the manual's pictures, compare files character by character.
+* text=auto eol=lf
 # Windows reads these as they are. Their line ends are Windows' own, whatever computer they were written or checked out on.
-bridge/*.cmd -text
-bridge/*.txt -text
+bridge/*.cmd -text -eol
+bridge/*.txt -text -eol

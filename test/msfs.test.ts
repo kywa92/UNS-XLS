@@ -302,11 +302,11 @@ test('every frame arrives, but only as many samples as the unit needs go out', a
     const started = performance.now();
     let frames = 0;
     while (performance.now() - started < 400) {
-      msfs.frame();
-      frames += 1;
+      // As many as are due by now: a computer whose timers are coarse, or that is busy, sends several in a row.
+      for (; frames < (performance.now() - started) / 4; frames++) msfs.frame();
       await pause(4);
     }
-    assert.ok(frames > 40, `${frames} frames were sent`);
+    assert.ok(frames > 80, `${frames} frames were sent`);
     assert.ok(seen.samples.length >= 6 && seen.samples.length <= 10, `${seen.samples.length} samples from ${frames} frames in 0.4 s at 20 a second`);
   } finally {
     await link.disconnect();

@@ -20,6 +20,7 @@ import path from 'node:path';
 import type { PlansDocument, PlansRead } from '../core/fpl/plans-file.ts';
 import { plansDocument, readPlansDocument } from '../core/fpl/plans-file.ts';
 import type { FlightPlans } from '../core/fpl/plans.ts';
+import { replaceFile } from './replace-file.ts';
 
 /**
  * A file of 56 plans of 50 waypoints is under a megabyte. Anything much larger is
@@ -90,8 +91,11 @@ export class FlightPlanFile {
       if (info.size > PLANS_FILE_LIMIT) return none(`it is ${info.size} bytes, more than a file of flight plans can be`, true);
       text = await readFile(this.file, 'utf8');
     } catch (error) {
-      if ((error as NodeJS.ErrnoException).code === 'ENOENT') return none();
-      return none(`it could not be read (${failure(error)})`);
+      if ((error as NodeJS.ErrnoException).code !== 'ENOENT') return none(`it could not be read (${failure(error)})`);
+      // Windows says the same of a file that is not there yet and of a place where none can ever be.
+      const folder = path.dirname(this.file);
+      const blocked = await stat(folder).then((info) => !info.isDirectory(), () => false);
+      return blocked ? none(`it could not be read (${folder} is not a folder)`) : none();
     }
     let raw: unknown;
     try {
@@ -143,7 +147,7 @@ export class FlightPlanFile {
           await mkdir(path.dirname(this.file), { recursive: true });
           const temporary = `${this.file}.tmp`;
           await writeFile(temporary, text, 'utf8');
-          await rename(temporary, this.file);
+          await replaceFile(temporary, this.file);
         } catch (error) {
           // A file that cannot be written must never stop the unit; it is only reported.
           this.report(error);

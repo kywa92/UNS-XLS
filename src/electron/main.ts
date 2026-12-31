@@ -198,9 +198,12 @@ function displayUrl(): string {
   return `${server.localUrl}?show=${settings.value.show}`;
 }
 
-/** A width no larger than the one asked for, with which a window of this shape fits the screen it is on. */
-function widthThatFits(width: number, aspect: number, screenHeight: number): number {
-  return Math.round(Math.min(width, screenHeight * MOST_OF_SCREEN * aspect));
+/**
+ * A width no larger than the one asked for, with which a window that shows these parts fits the screen it is on. Never
+ * less than the least that such a window may have: the system would widen it by itself and leave its height, and so its shape, wrong.
+ */
+function widthThatFits(width: number, show: ShownParts, screenHeight: number): number {
+  return Math.max(MIN_WIDTH[show], Math.round(Math.min(width, screenHeight * MOST_OF_SCREEN * ASPECT[show])));
 }
 
 /** Show the map display above the unit, or one of them by itself, in every display window. */
@@ -209,7 +212,7 @@ function setShownParts(show: ShownParts): void {
   for (const window of windows) {
     const [width = START_WIDTH] = window.getContentSize();
     const { workArea } = screen.getDisplayMatching(window.getBounds());
-    const fitted = widthThatFits(width, ASPECT[show], workArea.height);
+    const fitted = widthThatFits(width, show, workArea.height);
     window.setAspectRatio(ASPECT[show]);
     window.setMinimumSize(MIN_WIDTH[show], Math.round(MIN_WIDTH[show] / ASPECT[show]));
     window.setContentSize(fitted, Math.round(fitted / ASPECT[show]));
@@ -227,7 +230,7 @@ function openDisplayWindow(primary: boolean): BrowserWindow {
   const placed = saved !== null && saved.x !== null && saved.y !== null && isOnScreen(saved) ? { x: saved.x, y: saved.y, width: saved.width, height: saved.height } : null;
   const position = placed === null ? {} : { x: placed.x, y: placed.y };
   const { workArea } = placed === null ? screen.getPrimaryDisplay() : screen.getDisplayMatching(placed);
-  const width = widthThatFits(saved?.width ?? START_WIDTH, aspect, workArea.height);
+  const width = widthThatFits(saved?.width ?? START_WIDTH, show, workArea.height);
 
   const window = new BrowserWindow({
     title: 'UNS-XLS',
@@ -835,8 +838,11 @@ async function runSmokeTest(first: BrowserWindow, file: string): Promise<void> {
     console.log(`smoke-test screenshot: ${file} (${image.getSize().width}x${image.getSize().height})`);
 
     // The main window's size and position are remembered in the settings.
-    first.setContentSize(620, Math.round(620 / ASPECT.both));
-    first.setPosition(140, 100);
+    // They have to fit the screen, however small it is: a window that reaches past its edge is moved, and made smaller, when it is opened again.
+    const { workArea } = screen.getDisplayMatching(first.getBounds());
+    const placeWidth = Math.round(Math.min(620, workArea.height * 0.8 * ASPECT.both));
+    first.setContentSize(placeWidth, Math.round(placeWidth / ASPECT.both));
+    first.setPosition(workArea.x + 140, workArea.y + Math.round(Math.min(100, workArea.height * 0.08)));
     await delay(1000);
     const [placedX, placedY] = first.getPosition();
     const [placedWidth, placedHeight] = first.getContentSize();
@@ -1176,6 +1182,9 @@ async function runSmokeTest(first: BrowserWindow, file: string): Promise<void> {
       const [width = 1, height = 1] = third.getContentSize();
       return `${(width / height).toFixed(2)}, map ${await inDisplay("document.getElementById('map').hidden ? 'hidden' : 'shown'")}`;
     };
+    // From a window narrower than the unit by itself may be.
+    third.setContentSize(400, Math.round(400 / ASPECT.both));
+    await delay(500);
     viewItem('UNS-XLS Only');
     const alone = await shapeOf();
     viewItem('Map Display and UNS-XLS');

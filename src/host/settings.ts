@@ -7,12 +7,13 @@
  * The file holds the pairing token, so it is created readable by its owner only.
  */
 
-import { mkdir, readFile, rename, writeFile } from 'node:fs/promises';
+import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 
 import type { SimChoice } from '../core/sim/panel.ts';
 import { checkSimChoice, NO_SIM_CHOICE } from '../core/sim/panel.ts';
 import { isNavDatabaseName } from './navdb/names.ts';
+import { replaceFile } from './replace-file.ts';
 
 export interface WindowBounds {
   /** Screen position, or null to let the system place the window. */
@@ -163,7 +164,7 @@ export class SettingsStore {
         await mkdir(path.dirname(this.file), { recursive: true });
         const temporary = `${this.file}.tmp`;
         await writeFile(temporary, text, { encoding: 'utf8', mode: 0o600 });
-        await rename(temporary, this.file);
+        await replaceFile(temporary, this.file);
       })
       .catch((error: unknown) => {
         // A settings file that cannot be written must never stop the unit; it is only reported.

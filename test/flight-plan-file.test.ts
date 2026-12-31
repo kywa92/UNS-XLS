@@ -130,7 +130,8 @@ test('a change puts a whole new file in the place of the old one, and never writ
 test('many changes in a row end with the last one on disk, and a reader never sees half a file', async () => {
   const folder = await tempFolder();
   const file = path.join(folder, 'flight-plans.json');
-  const store = new FlightPlanFile(file);
+  const errors: unknown[] = [];
+  const store = new FlightPlanFile(file, { onError: (error) => errors.push(error) });
   await store.load();
   const plans = somePlans();
   store.keep(plans);
@@ -159,6 +160,7 @@ test('many changes in a row end with the last one on disk, and a reader never se
   reading = false;
   await reader;
 
+  assert.deepEqual(errors, [], 'no change was refused, also where a file that is being read cannot be replaced at once');
   assert.deepEqual(JSON.parse(await readFile(file, 'utf8')), plansDocument(plans));
   assert.ok(reads > 0, 'the reader did read while the file was being written');
   assert.deepEqual((await readdir(folder)).sort(), ['flight-plans.json'], 'no temporary file is left behind');

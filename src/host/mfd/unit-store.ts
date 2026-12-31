@@ -22,10 +22,11 @@
  */
 
 import { existsSync, readFileSync, renameSync } from 'node:fs';
-import { mkdir, rename, writeFile } from 'node:fs/promises';
+import { mkdir, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 
 import type { UnitStore } from '../../core/mfd/unit/contract.ts';
+import { replaceFile } from '../replace-file.ts';
 
 export const UNIT_MEMORY_FORMAT = 'uns-xls-unit-memory';
 export const UNIT_MEMORY_VERSION = 1;
@@ -160,7 +161,7 @@ export class FileUnitStore implements UnitStore {
         await mkdir(path.dirname(this.file), { recursive: true });
         const temporary = `${this.file}.tmp`;
         await writeFile(temporary, text, { encoding: 'utf8', mode: 0o600 });
-        await rename(temporary, this.file);
+        await replaceFile(temporary, this.file);
       })
       .catch((error: unknown) => {
         // Not written: the change is still owed, and goes out with the next one.
