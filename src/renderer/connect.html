@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'self' ws: wss:">
+  <title>UNS-XLS simulator connection</title>
+  <link rel="stylesheet" href="./connect.css">
+</head>
+<body>
+  <main>
+    <h1>Simulator connection</h1>
+
+    <p id="unit-lost" class="notice warn" hidden>No link to the unit. Trying again.</p>
+
+    <section aria-labelledby="state-title">
+      <h2 id="state-title">Now</h2>
+      <p class="state"><span id="state-dot" class="dot off" aria-hidden="true"></span><span id="state-text">Waiting for the unit</span></p>
+      <p id="state-detail" class="detail"></p>
+    </section>
+
+    <section aria-labelledby="choice-title">
+      <h2 id="choice-title">Connect to</h2>
+      <p id="remote-note" class="notice" hidden>The connection can be changed only on the computer UNS-XLS runs on. This device can watch it.</p>
+      <form id="choice">
+        <label class="option"><input type="radio" name="link" value="off"> <span><strong>Nothing</strong> <small>The unit runs without a simulator.</small></span></label>
+        <label class="option"><input type="radio" name="link" value="auto"> <span><strong>Find a simulator</strong> <small>X-Plane, MSFS or Prepar3D on this computer, or X-Plane on the network.</small></span></label>
+        <label class="option"><input type="radio" name="link" value="xplane-web"> <span><strong>X-Plane 12 on this computer</strong> <small>Through X-Plane's Web API. Nothing to set up.</small></span></label>
+        <label class="option"><input type="radio" name="link" value="xplane-udp"> <span><strong>X-Plane 12 on another computer</strong> <small>Over the network (UDP). Leave the address empty to wait for X-Plane to announce itself.</small></span></label>
+        <label class="option"><input type="radio" name="link" value="msfs"> <span><strong>MSFS 2024 or 2020</strong> <small>Through SimConnect. On the simulator PC leave the address empty; from another computer give the PC's address and the port set in its SimConnect.xml.</small></span></label>
+        <label class="option"><input type="radio" name="link" value="fsuipc"> <span><strong>Prepar3D or MSFS, through FSUIPC</strong> <small>Prepar3D v4 and v5 with FSUIPC 5 or 6, MSFS with FSUIPC 7. On the simulator PC leave the address empty. From another computer, start the bridge on the simulator PC (fsuipc-bridge.cmd, in the folder "bridge") and give the address that it shows.</small></span></label>
+        <label class="option"><input type="radio" name="link" value="internal"> <span><strong>Built-in simulator</strong> <small>An aircraft of this program's own, with terrain, weather and other aircraft around it. You fly it on its <a id="to-simulator" href="./simulator.html">own page</a>.</small></span></label>
+        <label class="option"><input type="radio" name="link" value="replay"> <span><strong>A recorded flight</strong> <small>Plays a recording back as if a simulator were sending it.</small></span></label>
+
+        <div id="address-fields" class="fields" hidden>
+          <label>Address <input id="host" type="text" inputmode="url" autocomplete="off" spellcheck="false" maxlength="253" placeholder="192.168.1.20"></label>
+          <label>Port <input id="port" type="text" inputmode="numeric" autocomplete="off" maxlength="5" placeholder=""></label>
+        </div>
+        <div id="recording-fields" class="fields" hidden>
+          <label>Recording <select id="recording"></select></label>
+        </div>
+
+        <p id="form-error" class="notice warn" role="alert" hidden></p>
+        <p><button id="connect" type="submit">Use this connection</button></p>
+      </form>
+    </section>
+
+    <section id="found-section" aria-labelledby="found-title" hidden>
+      <h2 id="found-title">Found on the network</h2>
+      <ul id="found"></ul>
+    </section>
+
+    <section id="steer-section" aria-labelledby="steer-title" hidden>
+      <h2 id="steer-title">Steering</h2>
+      <p class="state"><span id="steer-dot" class="dot off" aria-hidden="true"></span><span id="steer-text"></span></p>
+      <p class="detail">The switch, the heading the unit wants and the heading bug of this aircraft are on the <a id="to-steering" href="./steer.html">steering panel</a>.</p>
+    </section>
+
+    <section aria-labelledby="values-title">
+      <h2 id="values-title">What the unit receives</h2>
+      <table id="values"><tbody></tbody></table>
+      <p class="detail">What the unit makes of it for a map gauge is on the <a id="to-map-data" href="./mapdata.html">map data page</a>.</p>
+    </section>
+
+    <section id="record-section" aria-labelledby="record-title" hidden>
+      <h2 id="record-title">Recording</h2>
+      <p id="record-state" class="detail"></p>
+      <p><button id="record" type="button">Record this flight</button></p>
+    </section>
+  </main>
+  <script type="module" src="./renderer/connect.js"></script>
+</body>
+</html>

@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'self' ws: wss:">
+  <title>UNS-XLS steering</title>
+  <link rel="stylesheet" href="./connect.css">
+  <link rel="stylesheet" href="./steer.css">
+</head>
+<body>
+  <main>
+    <h1>Steering</h1>
+
+    <p id="unit-lost" class="notice warn" hidden>No link to the unit. Trying again.</p>
+
+    <section aria-labelledby="state-title">
+      <h2 id="state-title">Now</h2>
+      <p class="state"><span id="steer-dot" class="dot off" aria-hidden="true"></span><span id="steer-text">Waiting for the unit</span></p>
+      <p id="steer-detail" class="detail" hidden></p>
+      <p id="steer-blind" class="notice warn" hidden>The simulator does not say where the heading bug of this aircraft is, so the unit cannot see your hand on it. Stop the steering before you turn the bug yourself.</p>
+      <p><button id="steer" type="button" class="big" hidden>Let the unit steer</button></p>
+      <p class="detail"><a id="to-connection" href="./connect.html">Simulator connection</a></p>
+    </section>
+
+    <section id="values-section" aria-labelledby="values-title" hidden>
+      <h2 id="values-title">What the unit steers by</h2>
+      <table id="steer-values"><tbody></tbody></table>
+    </section>
+
+    <section id="bug-section" aria-labelledby="bug-title" hidden>
+      <h2 id="bug-title">The heading bug of this aircraft</h2>
+      <p id="profile-line"></p>
+      <p id="bug-fault" class="notice warn" role="alert" hidden></p>
+      <p id="profile-field" class="field"><label for="profile">Aircraft profile</label> <select id="profile"></select></p>
+      <p id="test-result" class="detail" role="status"></p>
+      <p><button id="test" type="button" class="quiet">Try the heading bug</button> <span id="test-why" class="detail"></span></p>
+      <div id="problems-box" hidden>
+        <p class="detail">Profile files that could not be used:</p>
+        <ul id="problems"></ul>
+      </div>
+      <p id="folder-line"><button id="read-profiles" type="button" class="quiet">Read the profile files again</button></p>
+    </section>
+  </main>
+  <script type="module" src="./renderer/steer.js"></script>
+</body>
+</html>

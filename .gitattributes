@@ -1,0 +1,3 @@
+# Windows reads these as they are. Their line ends are Windows' own, whatever computer they were written or checked out on.
+bridge/*.cmd -text
+bridge/*.txt -text

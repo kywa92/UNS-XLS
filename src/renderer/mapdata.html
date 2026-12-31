@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'self' ws: wss:">
+  <title>UNS-XLS map data</title>
+  <link rel="stylesheet" href="./connect.css">
+  <link rel="stylesheet" href="./mapdata.css">
+</head>
+<body>
+  <main>
+    <h1>Map data</h1>
+
+    <p id="unit-lost" class="notice warn" hidden>No link to the unit. Trying again.</p>
+
+    <section aria-labelledby="state-title">
+      <h2 id="state-title">Now</h2>
+      <p class="state"><span id="line-dot" class="dot" aria-hidden="true"></span><span id="line-text">Waiting for the unit</span></p>
+      <p id="line-detail" class="detail" hidden></p>
+      <p class="detail">This is what the unit tells the map display, once a second. The drawing is made from this data alone.</p>
+      <p class="detail"><a id="to-connection" href="./connect.html">Simulator connection</a></p>
+    </section>
+
+    <section aria-labelledby="view-title">
+      <h2 id="view-title">The flight plan from above</h2>
+      <svg id="view" viewBox="-110 -110 220 220" role="img" aria-label="The flight plan from above, with the aircraft in the middle"></svg>
+      <p class="buttons">
+        <button id="nearer" type="button" class="quiet">Closer</button>
+        <button id="farther" type="button" class="quiet">Farther</button>
+        <button id="fit" type="button" class="quiet" aria-pressed="true">Fit the waypoint</button>
+        <button id="up" type="button" class="quiet" aria-pressed="false">Track up</button>
+      </p>
+    </section>
+
+    <section aria-labelledby="values-title">
+      <h2 id="values-title">What is on the line</h2>
+      <table id="values"><tbody></tbody></table>
+    </section>
+  </main>
+  <script type="module" src="./renderer/mapdata.js"></script>
+</body>
+</html>

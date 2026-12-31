@@ -1,0 +1,52 @@
+/* The steering panel: small enough to sit beside the simulator. It uses the connection page's colours and pieces. */
+
+main {
+  max-width: 30rem;
+  padding: 1rem 1rem 2rem;
+}
+
+button.big {
+  width: 100%;
+  font-size: 1.05rem;
+  padding: 0.7rem 0.9rem;
+}
+
+button.big.stop {
+  color: var(--text);
+  background: transparent;
+  border: 1px solid var(--warn);
+}
+
+.field {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.field label {
+  color: var(--muted);
+}
+
+#profile {
+  flex: 1 1 12rem;
+  max-width: 100%;
+}
+
+#profile-line {
+  overflow-wrap: anywhere;
+}
+
+#problems li {
+  padding: 0.25rem 0;
+  border-top: 1px solid var(--line);
+  overflow-wrap: anywhere;
+}
+
+#problems strong {
+  font-weight: 600;
+}
+
+th {
+  width: 9.5rem;
+}

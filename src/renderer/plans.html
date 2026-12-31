@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'self' ws: wss:">
+  <title>UNS-XLS flight plan files</title>
+  <link rel="stylesheet" href="./connect.css">
+  <link rel="stylesheet" href="./plans.css">
+</head>
+<body>
+  <main>
+    <h1>Flight plan files</h1>
+
+    <p id="unit-lost" class="notice warn" hidden>No link to the unit. Trying again.</p>
+
+    <section aria-labelledby="import-title">
+      <h2 id="import-title">Read a file into the unit</h2>
+      <p class="detail">A flight plan that another program made: an X-Plane <code>.fms</code> file, or an MSFS <code>.pln</code> file.</p>
+      <form id="import">
+        <p class="field"><label for="file">File</label> <input id="file" type="file" accept=".fms,.pln"></p>
+        <label class="option"><input type="radio" name="target" value="stored" checked> <span><strong id="stored-title">A stored flight plan</strong> <small id="stored-detail">It gets the lowest number that is free.</small></span></label>
+        <label class="option"><input type="radio" name="target" value="active"> <span><strong>The active flight plan</strong> <small id="active-detail">It takes the place of whatever the active flight plan holds.</small></span></label>
+        <p id="import-error" class="notice warn" role="alert" hidden></p>
+        <p><button id="read" type="submit">Read the file</button></p>
+      </form>
+      <div id="import-result" class="result" role="status" hidden>
+        <p id="import-summary"></p>
+        <ul id="import-notes"></ul>
+      </div>
+    </section>
+
+    <section aria-labelledby="export-title">
+      <h2 id="export-title">Write a flight plan to a file</h2>
+      <form id="export">
+        <p class="field"><label for="plan">Flight plan</label> <select id="plan"></select></p>
+        <label class="option"><input type="radio" name="format" value="fms" checked> <span><strong>X-Plane 11 and 12</strong> <small>A <code>.fms</code> file. Put it in the <code>Output/FMS plans</code> folder of X-Plane and load it in the aircraft's FMS or GPS.</small></span></label>
+        <label class="option"><input type="radio" name="format" value="pln-2024"> <span><strong>MSFS 2024</strong> <small>A <code>.pln</code> file as the flight bag (EFB) loads it.</small></span></label>
+        <label class="option"><input type="radio" name="format" value="pln-2020"> <span><strong>MSFS 2020</strong> <small>A <code>.pln</code> file as the world map loads it.</small></span></label>
+        <div id="cruise-fields" class="fields" hidden>
+          <label>Cruising altitude, in feet <input id="cruise" type="text" inputmode="numeric" autocomplete="off" maxlength="5" placeholder="35000"></label>
+          <p class="detail">MSFS wants one in the file. The unit keeps none, so leave it empty to set it in MSFS.</p>
+        </div>
+        <p id="export-error" class="notice warn" role="alert" hidden></p>
+        <p><button id="write" type="submit">Write the file</button></p>
+      </form>
+      <div id="export-result" class="result" role="status" hidden>
+        <p id="export-summary"></p>
+        <ul id="export-notes"></ul>
+        <p><a id="download" class="quiet" href="#" hidden>Save it again</a></p>
+      </div>
+    </section>
+
+    <section aria-labelledby="plans-title">
+      <h2 id="plans-title">Flight plans in the unit</h2>
+      <table id="plans"><tbody></tbody></table>
+    </section>
+
+    <p class="detail foot">For flight simulation only. Not for navigation.</p>
+  </main>
+  <script type="module" src="./renderer/plans.js"></script>
+</body>
+</html>

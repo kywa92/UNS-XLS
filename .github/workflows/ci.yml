@@ -1,0 +1,47 @@
+# Checks run on every push and pull request.
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  check:
+    name: Type check, import rules, tests, user manual
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-latest, windows-latest, ubuntu-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run lint:imports
+      - run: npm test
+      - run: npm run check:manual
+
+  smoke:
+    name: Electron smoke test
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      # Electron 45 has no install script; this downloads its runtime.
+      - run: npx install-electron
+      # On the runner's own desktop: nobody is sitting at it. Locally, `npm run smoke` uses a container instead.
+      - run: npm run smoke:host
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: smoke-screenshot
+          path: dist/smoke.png
+          if-no-files-found: ignore

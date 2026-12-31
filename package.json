@@ -1,0 +1,42 @@
+{
+  "name": "uns-xls",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "author": "Kylan Walters",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/kywa92/UNS-XLS.git"
+  },
+  "description": "UNS-XLS: a universal flight management system that runs outside the simulator, for MSFS 2024, X-Plane 12 and Prepar3D",
+  "type": "module",
+  "main": "dist/app/electron/main.js",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json && node tools/copy-assets.mjs",
+    "start": "npm run build && electron .",
+    "smoke": "node tools/container.mjs smoke",
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "node --test \"test/**/*.test.ts\"",
+    "lite": "node tools/lite.mjs",
+    "lite:watch": "node tools/lite.mjs --watch",
+    "lint:imports": "node tools/check-imports.mjs",
+    "check": "npm run typecheck && npm run lint:imports && npm test && npm run check:manual",
+    "check:manual": "node tools/manual-screens.mjs --check",
+    "check:lan": "node tools/check-lan.mjs",
+    "smoke:host": "npm run build && electron . --smoke-test=dist/smoke.png",
+    "check:container": "node tools/container.mjs check",
+    "check:windows": "node tools/container.mjs windows",
+    "verify": "node tools/container.mjs"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "electron": "^45.8.2",
+    "typescript": "^7.1.2"
+  },
+  "optionalDependencies": {
+    "node-simconnect": "^4.2.1"
+  }
+}

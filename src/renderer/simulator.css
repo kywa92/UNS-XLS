@@ -1,0 +1,149 @@
+/* The simulator's page: narrow enough to sit beside the unit. It uses the connection page's colours and pieces. */
+
+main {
+  max-width: 34rem;
+  padding: 1rem 1rem 2rem;
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.8rem;
+}
+
+.row > label,
+.field label {
+  color: var(--muted);
+}
+
+#place {
+  flex: 1 1 9rem;
+  text-transform: uppercase;
+}
+
+.fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+  gap: 0 1.2rem;
+  margin: 0 0 0.6rem;
+}
+
+.field {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+}
+
+.field span {
+  white-space: nowrap;
+}
+
+.field input {
+  width: 6rem;
+  text-align: right;
+}
+
+.row > .choice {
+  margin-bottom: 0;
+}
+
+input[type='number'] {
+  font: inherit;
+  color: var(--text);
+  background: var(--page);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 0.35rem 0.4rem;
+}
+
+input[type='number']:invalid {
+  border-color: var(--bad);
+}
+
+.tick {
+  display: inline-flex;
+  gap: 0.5rem;
+  align-items: baseline;
+  cursor: pointer;
+}
+
+.tick input {
+  accent-color: var(--accent);
+}
+
+/* One of several, side by side: radio buttons that look like the keys of one switch. */
+.choice {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+  border: 0;
+  padding: 0;
+  margin: 0 0 0.6rem;
+  min-width: 0;
+}
+
+.choice legend {
+  float: left;
+  padding: 0.35rem 0.5rem 0.35rem 0;
+  color: var(--muted);
+}
+
+.choice label {
+  position: relative;
+  padding: 0.35rem 0.7rem;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.choice label:hover {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.choice label:has(input:checked) {
+  border-color: var(--accent);
+  background: rgba(111, 183, 255, 0.16);
+}
+
+.choice label:has(input:focus-visible) {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.choice input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.choice.buttons {
+  margin-bottom: 0;
+}
+
+.choice.buttons button {
+  padding: 0.35rem 0.7rem;
+}
+
+#values {
+  margin: 0 0 0.8rem;
+}
+
+#values td {
+  font-variant-numeric: tabular-nums;
+}
+
+#alert.ra {
+  border-left-color: var(--bad);
+  background: rgba(255, 122, 107, 0.14);
+}
+
+#terrain-text {
+  margin-bottom: 0.4rem;
+}
+
+main > p > a + a {
+  margin-left: 1rem;
+}

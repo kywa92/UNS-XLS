@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'self' ws: wss:">
+  <title>UNS-XLS</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <main id="stage">
+    <div id="stack">
+      <div id="map" role="application" aria-label="Map display" hidden></div>
+      <div id="unit" role="application" aria-label="UNS-XLS flight management system">
+        <canvas id="glass" aria-hidden="true"></canvas>
+      </div>
+    </div>
+  </main>
+  <nav id="beside" aria-label="Show, and other pages" hidden>
+    <button id="show-map" type="button" aria-pressed="true">Map display</button>
+    <button id="show-unit" type="button" aria-pressed="true">UNS-XLS</button>
+    <a href="./simulator.html" target="_blank" rel="noopener">Simulator</a>
+    <a href="./steer.html" target="_blank" rel="noopener">Steering</a>
+    <a href="./connect.html" target="_blank" rel="noopener">Simulator connection</a>
+    <a href="./plans.html" target="_blank" rel="noopener">Flight plan files</a>
+  </nav>
+  <script type="module" src="./renderer/main.js"></script>
+</body>
+</html>

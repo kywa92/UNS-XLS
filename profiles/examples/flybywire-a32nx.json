@@ -1,0 +1,19 @@
+{
+  "format": "uns-xls-aircraft-profile",
+  "version": 1,
+  "name": "FlyByWire A32NX (example, not tried)",
+  "simulator": "msfs",
+  "aircraft": {
+    "title": ["FlyByWire", "A32NX"]
+  },
+  "headingBug": {
+    "set": { "event": "A32NX.FCU_HDG_SET", "unit": "degrees" },
+    "read": { "variable": "L:A32NX_FCU_AFS_DISPLAY_HDG_TRK_VALUE", "units": "number" },
+    "steps": "whole-degrees"
+  },
+  "autopilot": {
+    "engaged": null,
+    "headingMode": null
+  },
+  "notes": "An example of a profile for an aircraft with its own autopilot panel. The names are from the FlyByWire documentation of its flight deck API; nobody has tried this file in the simulator. The aircraft's own autopilot state is not read here: name its variables under \"autopilot\" when you know them. Copy the file into your profiles folder, try the heading bug from the steering panel, and correct what does not work."
+}

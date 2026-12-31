@@ -1,0 +1,7 @@
+# What is never sent to a container engine as part of a build context.
+# tools/container.mjs does not use the project folder as its context at all; this file
+# is for anyone who runs `docker build .` here by hand.
+.git
+node_modules
+dist
+data

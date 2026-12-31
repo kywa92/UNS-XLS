@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'self' ws: wss:">
+  <title>UNS-XLS simulator</title>
+  <link rel="stylesheet" href="./connect.css">
+  <link rel="stylesheet" href="./simulator.css">
+</head>
+<body>
+  <main>
+    <h1>Simulator</h1>
+
+    <p id="unit-lost" class="notice warn" hidden>No link to the unit. Trying again.</p>
+
+    <section id="off-section" aria-labelledby="off-title" hidden>
+      <h2 id="off-title">Not in use</h2>
+      <p id="off-text"></p>
+      <p><button id="start" type="button">Use the built-in simulator</button></p>
+    </section>
+
+    <div id="on" hidden>
+      <section aria-labelledby="now-title">
+        <h2 id="now-title">Now</h2>
+        <p class="state"><span id="dot" class="dot live" aria-hidden="true"></span><span id="now-text"></span></p>
+        <table id="values"><tbody></tbody></table>
+        <p id="alert" class="notice warn" role="status" hidden></p>
+        <div class="row">
+          <button id="pause" type="button" class="quiet">Pause</button>
+          <fieldset id="rate" class="choice"><legend>Time</legend></fieldset>
+        </div>
+      </section>
+
+      <section aria-labelledby="place-title">
+        <h2 id="place-title">Put the aircraft somewhere</h2>
+        <form id="place-form">
+          <p class="row"><label for="place">Where</label> <input id="place" type="text" autocomplete="off" spellcheck="false" maxlength="11" placeholder="KSNA 20R"></p>
+          <p class="detail">An airport, an airport and a runway, or any waypoint. Leave it empty for the first waypoint of the active flight plan.</p>
+          <p class="row"><button type="submit" value="runway">On the runway</button> <button type="submit" value="air">In the air</button> <button id="takeoff" type="button">Take off</button></p>
+        </form>
+        <p id="refused" class="notice warn" role="alert" hidden></p>
+      </section>
+
+      <section aria-labelledby="fly-title">
+        <h2 id="fly-title">Fly</h2>
+        <fieldset id="kind" class="choice"><legend>Aircraft</legend></fieldset>
+        <div class="fields">
+          <p class="field"><label for="altitude">Altitude</label> <span><input id="altitude" type="number" step="500" min="-1000" max="45000"> ft</span></p>
+          <p class="field"><label for="speed">True airspeed</label> <span><input id="speed" type="number" step="10" min="60" max="520"> kt</span></p>
+          <p class="field"><label for="bug">Heading bug</label> <span><input id="bug" type="number" step="5" min="0" max="360"> &deg; mag</span></p>
+        </div>
+        <p><label class="tick"><input id="heading-mode" type="checkbox"> The autopilot follows the heading bug</label></p>
+        <p><label class="tick"><input id="steer" type="checkbox"> The UNS-XLS steers: it moves the heading bug along the flight plan</label></p>
+        <p id="steer-text" class="detail"></p>
+      </section>
+
+      <section aria-labelledby="weather-title">
+        <h2 id="weather-title">Weather</h2>
+        <fieldset id="weather" class="choice"><legend>Storms</legend></fieldset>
+        <p id="weather-text" class="detail"></p>
+        <div class="fields">
+          <p class="field"><label for="wind-direction">Wind from</label> <span><input id="wind-direction" type="number" step="10" min="0" max="360"> &deg; true</span></p>
+          <p class="field"><label for="wind-speed">Wind speed</label> <span><input id="wind-speed" type="number" step="5" min="0" max="200"> kt</span></p>
+        </div>
+      </section>
+
+      <section aria-labelledby="traffic-title">
+        <h2 id="traffic-title">Traffic</h2>
+        <fieldset id="traffic" class="choice"><legend>Other aircraft</legend></fieldset>
+        <p id="traffic-text" class="detail"></p>
+        <fieldset id="intruder" class="choice buttons"><legend>Send one that comes too close, from</legend></fieldset>
+      </section>
+
+      <p id="terrain-text" class="detail"></p>
+    </div>
+
+    <p class="detail"><a id="to-connection" href="./connect.html">Simulator connection</a> <a id="to-steering" href="./steer.html">Steering</a></p>
+  </main>
+  <script type="module" src="./renderer/simulator.js"></script>
+</body>
+</html>

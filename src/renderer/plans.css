@@ -1,0 +1,87 @@
+/* The flight plan files page: what it has beyond the simulator connection page, whose stylesheet it shares. */
+
+code {
+  font: 0.92em ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  color: var(--text);
+}
+
+.field {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 0.8rem;
+  margin: 0.6rem 0;
+}
+
+.field label {
+  color: var(--muted);
+  font-size: 0.85rem;
+  min-width: 5.5rem;
+}
+
+input[type='file'] {
+  font: inherit;
+  color: var(--text);
+  max-width: 100%;
+}
+
+#plan {
+  width: 24rem;
+  max-width: 100%;
+}
+
+#cruise {
+  width: 7rem;
+}
+
+.fields .detail {
+  flex-basis: 100%;
+  font-size: 0.87rem;
+}
+
+/* What came of the last file: said once, and left standing until the next one. */
+.result {
+  margin-top: 0.9rem;
+  border-left: 3px solid var(--good);
+  padding: 0.4rem 0.7rem;
+  background: rgba(95, 208, 138, 0.08);
+}
+
+.result.refused {
+  border-left-color: var(--bad);
+  background: rgba(255, 122, 107, 0.1);
+}
+
+.result ul {
+  margin: 0.3rem 0 0;
+}
+
+.result li {
+  color: var(--muted);
+  padding: 0.15rem 0 0.15rem 0.9rem;
+  position: relative;
+  overflow-wrap: anywhere;
+}
+
+.result li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.75em;
+  width: 0.35rem;
+  height: 1px;
+  background: var(--muted);
+}
+
+a.quiet {
+  color: var(--accent);
+}
+
+#plans th {
+  width: 5.5rem;
+}
+
+.foot {
+  font-size: 0.85rem;
+  text-align: center;
+}

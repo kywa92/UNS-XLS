@@ -1,0 +1,52 @@
+{
+  "name": "Map display",
+  "notes": "All positions are pixels in bezel.svg (origin top left). A button is [x, y, width, height]; a knob is a centre and a radius, the outer one of two on a shaft first. A lamp with a rect and a color is a bar that shows when it is lit; one marked legend is a label that the picture has lit, and the color is the shade laid over it while it is not. The screen is the display's 320 by 234 pixels at 2.2375 times. The picture is this project's own drawing.",
+  "gauge": "mapdisplay",
+  "image": "bezel.svg",
+  "size": [
+    1152,
+    720
+  ],
+  "screen": {
+    "rect": [
+      166,
+      70,
+      716,
+      524
+    ],
+    "color": "#000000"
+  },
+  "controls": [
+    {"id": "BRT", "kind": "knob", "center": [66, 80], "radius": 42},
+    {"id": "POWER", "kind": "button", "rect": [32, 638, 68, 68], "round": true},
+    {"id": "MAP", "kind": "button", "rect": [186, 650, 100, 52]},
+    {"id": "WX", "kind": "button", "rect": [328, 650, 100, 52]},
+    {"id": "TRFC", "kind": "button", "rect": [470, 650, 100, 52]},
+    {"id": "TERR", "kind": "button", "rect": [612, 650, 100, 52]},
+    {"id": "AUX", "kind": "button", "rect": [752, 650, 100, 52]},
+    {"id": "KEY1", "kind": "button", "rect": [930, 200, 100, 50]},
+    {"id": "KEY2", "kind": "button", "rect": [930, 276, 100, 50]},
+    {"id": "KEY3", "kind": "button", "rect": [930, 352, 100, 50]},
+    {"id": "KEY4", "kind": "button", "rect": [930, 428, 100, 50]},
+    {"id": "KEY5", "kind": "button", "rect": [930, 504, 100, 50]},
+    {"id": "JOY_UP", "kind": "button", "rect": [1026, 46, 48, 38]},
+    {"id": "JOY_DOWN", "kind": "button", "rect": [1026, 120, 48, 38]},
+    {"id": "JOY_LEFT", "kind": "button", "rect": [994, 78, 38, 48]},
+    {"id": "JOY_RIGHT", "kind": "button", "rect": [1068, 78, 38, 48]},
+    {"id": "OUTER", "kind": "knob", "center": [1062, 644], "radius": 62},
+    {"id": "INNER", "kind": "knob", "center": [1062, 644], "radius": 40}
+  ],
+  "lamps": {
+    "MAP": {"rect": [206, 628, 60, 9], "color": "#6dff7c"},
+    "WX": {"rect": [348, 628, 60, 9], "color": "#6dff7c"},
+    "TRFC": {"rect": [490, 628, 60, 9], "color": "#6dff7c"},
+    "TERR": {"rect": [632, 628, 60, 9], "color": "#6dff7c"},
+    "AUX": {"rect": [772, 628, 60, 9], "color": "#6dff7c"},
+    "MODE": {"rect": [1042, 213, 92, 26], "color": "#29313d", "legend": true},
+    "RNG_UP": {"rect": [1042, 289, 92, 26], "color": "#29313d", "legend": true},
+    "RNG_DOWN": {"rect": [1042, 365, 92, 26], "color": "#29313d", "legend": true},
+    "VIEW": {"rect": [1042, 441, 92, 26], "color": "#29313d", "legend": true},
+    "OVLY": {"rect": [1042, 517, 92, 26], "color": "#29313d", "legend": true},
+    "FAULT": {"rect": [1060, 328, 24, 24], "color": "#29313d", "legend": true}
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "format": "uns-xls-aircraft-profile",
+  "version": 1,
+  "name": "X-Plane heading bug by its older name (example)",
+  "simulator": "xplane",
+  "aircraft": {
+    "title": ["An aircraft that does not exist"],
+    "type": ["ZZZZ"]
+  },
+  "headingBug": {
+    "set": "sim/cockpit/autopilot/heading_mag",
+    "read": "sim/cockpit/autopilot/heading_mag",
+    "steps": "fractional"
+  },
+  "autopilot": {
+    "engaged": "sim/cockpit2/autopilot/servos_on",
+    "headingMode": { "dataref": "sim/cockpit2/autopilot/heading_status", "on": [2] }
+  },
+  "turns": {
+    "bankLimitDeg": 25,
+    "turnRateLimit": 3,
+    "rollRateDegPerSec": 5,
+    "bankPerDegree": 1.5
+  },
+  "notes": "An example that shows every key a profile for X-Plane can have. It sets the heading bug of X-Plane's own autopilot by the older of its two names, which does the same as the stock profile. For an aircraft with its own autopilot panel, put that aircraft's datarefs in place of these, and words from its name under \"title\"."
+}

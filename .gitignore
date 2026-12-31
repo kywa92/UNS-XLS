@@ -1,0 +1,10 @@
+node_modules/
+dist/
+
+# Navigation data, terrain packs and what the unit remembers. All of it is made or downloaded
+# on your own computer (see the README) and must not be committed.
+/data/
+
+.DS_Store
+*.log
+*.pdf
