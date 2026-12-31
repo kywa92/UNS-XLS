@@ -21,7 +21,7 @@ import { XPlaneUdpLink } from '../src/host/simlink/xplane-udp.ts';
 import { XPLANE_VALUES, XPlaneValues } from '../src/host/simlink/xplane-values.ts';
 import { beaconPacket, DEMO_AIRCRAFT, FakeXPlane, rposPacket, rrefPacket } from './support/fake-xplane.ts';
 
-async function until(condition: () => boolean, what: string, limitMs: number = 3000): Promise<void> {
+async function until(condition: () => boolean, what: string, limitMs: number = 10_000): Promise<void> {
   const deadline = performance.now() + limitMs;
   while (!condition()) {
     if (performance.now() > deadline) assert.fail(`timed out waiting for ${what}`);

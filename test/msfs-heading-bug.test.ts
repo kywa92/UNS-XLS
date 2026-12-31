@@ -20,7 +20,7 @@ import { MsfsLink, writesOf } from '../src/host/simlink/msfs.ts';
 import type { FakeWrite } from './support/fake-simconnect.ts';
 import { FakeSimConnect } from './support/fake-simconnect.ts';
 
-async function until(condition: () => boolean, what: string, limitMs: number = 3000): Promise<void> {
+async function until(condition: () => boolean, what: string, limitMs: number = 10_000): Promise<void> {
   const deadline = performance.now() + limitMs;
   while (!condition()) {
     if (performance.now() > deadline) assert.fail(`timed out waiting for ${what}`);

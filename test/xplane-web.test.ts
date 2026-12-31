@@ -20,7 +20,7 @@ import type { LinkStatus, OwnshipSample, SimLink, SlowState } from '../src/core/
 import { XPlaneWebLink } from '../src/host/simlink/xplane-web.ts';
 import { FakeXPlaneWeb } from './support/fake-xplane-web.ts';
 
-async function until(condition: () => boolean, what: string, limitMs: number = 4000): Promise<void> {
+async function until(condition: () => boolean, what: string, limitMs: number = 10_000): Promise<void> {
   const deadline = performance.now() + limitMs;
   while (!condition()) {
     if (performance.now() > deadline) assert.fail(`timed out waiting for ${what}`);

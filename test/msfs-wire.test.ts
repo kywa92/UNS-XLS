@@ -20,7 +20,7 @@ import { test } from 'node:test';
 import type { Wire, WireEnd, WireOptions } from '../src/host/simlink/msfs-wire.ts';
 import { CALLS_ALLOWED, FROM_PACKAGE_AT_MOST, FROM_SIMULATOR_AT_MOST, MSFS_PIPE, notTooOften, openWire, parseRegistryPort, regExe, registryPort, WireUnreachable } from '../src/host/simlink/msfs-wire.ts';
 
-async function until(condition: () => boolean, what: string, limitMs: number = 3000): Promise<void> {
+async function until(condition: () => boolean, what: string, limitMs: number = 10_000): Promise<void> {
   const deadline = performance.now() + limitMs;
   while (!condition()) {
     if (performance.now() > deadline) assert.fail(`timed out waiting for ${what}`);

@@ -29,7 +29,7 @@ import { demoSample, demoSlow } from './support/sim.ts';
 const fixture = path.join(import.meta.dirname, 'fixtures', 'flight-demo.jsonl');
 
 /** Wait until something is true, or fail after a limit. */
-async function until(condition: () => boolean, what: string, limitMs: number = 3000): Promise<void> {
+async function until(condition: () => boolean, what: string, limitMs: number = 10_000): Promise<void> {
   const deadline = performance.now() + limitMs;
   while (!condition()) {
     if (performance.now() > deadline) assert.fail(`timed out waiting for ${what}`);

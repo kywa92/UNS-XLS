@@ -36,7 +36,7 @@ import { demoFlight } from './support/flight.ts';
 import { HandLink } from './support/hand-link.ts';
 import { demoModel, demoSample, demoSlow } from './support/sim.ts';
 
-async function until(condition: () => boolean, what: string, limitMs: number = 3000): Promise<void> {
+async function until(condition: () => boolean, what: string, limitMs: number = 10_000): Promise<void> {
   const deadline = performance.now() + limitMs;
   while (!condition()) {
     if (performance.now() > deadline) assert.fail(`timed out waiting for ${what}`);

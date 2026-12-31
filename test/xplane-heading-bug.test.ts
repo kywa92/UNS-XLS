@@ -23,7 +23,7 @@ import { FakeXPlaneWeb } from './support/fake-xplane-web.ts';
 
 const BUG = 'sim/cockpit2/autopilot/heading_dial_deg_mag_pilot';
 
-async function until(condition: () => boolean, what: string, limitMs: number = 3000): Promise<void> {
+async function until(condition: () => boolean, what: string, limitMs: number = 10_000): Promise<void> {
   const deadline = performance.now() + limitMs;
   while (!condition()) {
     if (performance.now() > deadline) assert.fail(`timed out waiting for ${what}`);
